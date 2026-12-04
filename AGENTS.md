@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Statutes live in src/lib/corpus.ts; every citation must resolve to a section id there. Why: no fabricated citations.
+- AI output passes through enforceCitations (src/lib/validate.ts), which drops any claim citing a non-retrieved id. Why: evidence-only answers.
+- Retrieval is lexical (tags + synonyms) over the in-code corpus; no database. Why: small fixed corpus, deterministic, fast.
+- AI calls use @lovable.dev/ai-gateway streamResponse with strict json_schema in src/lib/analyze.server.ts. Why: structured, server-only.
